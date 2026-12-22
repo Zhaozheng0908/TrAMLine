@@ -24,7 +24,7 @@ fit_bnb <- function(counts,motif,chains=4L,iter=4000L,warmup=iter %/% 2,
                    log_K_sd=1,alpha_P=matrix(1,3,3),alpha_delta=rep(1,3))
   stopifnot(all(names(priors) %in% names(defaults)))
   input <- c(list(N=nrow(d),y=y),utils::modifyList(defaults,priors))
-  if (is.null(model)) model <- rstan::stan_model(system.file("stan","bnb_hmm.stan",package="BNBHMM"))
+  if (is.null(model)) model <- rstan::stan_model(system.file("stan","bnb_hmm.stan",package="TrAMLine"))
   init <- function() list(mu=as.numeric(stats::quantile(y,c(.15,.5,.85)))+c(.1,.2,.3),
                           log_K=stats::rnorm(3,input$log_K_mean,.15))
   fit <- rstan::sampling(model,data=input,init=init,chains=chains,iter=iter,

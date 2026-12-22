@@ -1,4 +1,4 @@
-# BNBHMM
+# TrAMLine
 
 Development reconstruction of a three-state Bayesian negative binomial HMM.
 Use one trajectory and one biological replicate per matrix. Each fit uses one
@@ -12,7 +12,7 @@ From the package folder in R, run `devtools::load_all(".")` or install with
 and a C++ toolchain. The first fit compiles the Stan program.
 
 ```r
-library(BNBHMM)
+library(TrAMLine)
 Y <- bnb_example()
 result <- fit_bnb(Y, "simulated")
 head(result$states)

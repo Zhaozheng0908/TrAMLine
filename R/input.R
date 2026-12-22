@@ -50,6 +50,6 @@ aggregate_bnb <- function(A,B,pseudotime,windows) {
 #' @return A one-row count matrix with integer window labels.
 #' @export
 bnb_example <- function() {
-  x <- utils::read.csv(system.file("extdata","design_b_sc4_simulated_data.csv",package="BNBHMM"))
+  x <- utils::read.csv(system.file("extdata","design_b_sc4_simulated_data.csv",package="TrAMLine"))
   matrix(x$y,1,dimnames=list("simulated",as.character(x$time)))
 }

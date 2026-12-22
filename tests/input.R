@@ -1,4 +1,4 @@
-library(BNBHMM)
+library(TrAMLine)
 A <- matrix(1:8,2,dimnames=list(c("p","q"),letters[1:4]))
 B <- matrix(c(1,0,1,1),2,dimnames=list(c("q","p"),c("X","Y")))
 t <- c(d=3,c=2,a=0,b=1)
