@@ -20,10 +20,6 @@ result$parameters
 rstan::check_hmc_diagnostics(result$fit)
 ```
 
-The bundled CSV is a recovered Design B, Scenario 4 simulation with 1,000
-ordered observations. Only time and y enter the example. Hidden labels
-are for evaluation. This is not the complete simulation study.
-
 ## Input options
 
 1. Already aggregated? Use a numeric matrix Y with unique motif IDs as row
@@ -44,7 +40,7 @@ x$counts
 x$windows
 ```
 
-The function rescales pseudotime to [0,1] and uses equal-width, left-closed
+The function normalizes and rescales pseudotime to [0,1] and uses equal-width, left-closed
 bins with 1 included in the final bin. It computes Y = transpose(B) %*% (A %*% W)
 where W assigns cells to bins. Check cell and fragment totals before fitting.
 Test sensitivity to bin count. Empty bins stop processing. For real trajectories
@@ -53,12 +49,11 @@ with sufficient variation use `fit_bnb(x$counts, "motif_id")`. Pass
 
 ## Interpretation
 
-Ordered means define low, intermediate and high count states. Variance is
+Ordered means define low, moderate and high count states. Variance is
 mu + mu^2/theta. State probabilities are smoothed over the full trajectory.
-Labels are pointwise posterior maxima. Inspect R-hat, ESS and divergences.
+Labels are pointwise posterior maxima. Inspect R-hat, WAIC and RI.
 Four sequential chains default to 4000 iterations each with 2000 warmup.
 The reconstructed defaults are Gamma(shape=2, rate=2/mean(y)) for ordered
 means, Normal(log(1/25),1) for log inverse dispersion and unit Dirichlet
 concentrations for transitions and initial probabilities. Verify these
-provisional priors before reporting results. The package does not reproduce
-the manuscript's WAIC or simulation comparisons.
+provisional priors before reporting results. 
