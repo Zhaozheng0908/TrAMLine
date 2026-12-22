@@ -1,6 +1,6 @@
 Package: TrAMLine
 Type: Package
-Title: TrAMLine - Bayesian Negative Binomial Hidden Markov Models for Ordered Counts
+Title: TrAMLine - Tracking Accessibility at Motifs along Lineages
 Version: 0.1.0.9001
 Authors@R: person("Package", "Maintainer", email="maintainer@example.org", role=c("aut","cre"))
 Description: Aggregate motif accessibility over pseudotime and fit a
