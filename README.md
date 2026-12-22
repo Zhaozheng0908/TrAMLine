@@ -13,10 +13,6 @@ depth, cell coverage or window length.
 
 ## Installation
 
-This repository is private. Ask the maintainer for access if needed.
-If you haven't configured a GitHub token in R, sign in from a terminal with [GitHub CLI](https://cli.github.com/) using
-`gh auth login`. Skip this step if `gh auth status` shows the correct account.
-
 In R or RStudio, install the dependencies once. Model fitting requires
 RStan 2.32 or later and a working C++ toolchain. See the
 [RStan setup guide](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)
@@ -26,22 +22,10 @@ for your operating system.
 install.packages(c("devtools", "rstan"))
 ```
 
-If R already has a valid `GITHUB_PAT` with read access to this repository,
-install TrAMLine directly.
+Install TrAMLine directly from GitHub. No GitHub login is required.
 
 ```r
 devtools::install_github("Zhaozheng0908/TrAMLine")
-```
-
-If you signed in with GitHub CLI instead, run this command in R to use
-that login without saving a token in your script.
-
-```r
-devtools::install_github(
-  "Zhaozheng0908/TrAMLine",
-  auth_token = system2("gh", "auth token", stdout = TRUE),
-  upgrade = "never"
-)
 ```
 
 Restart R if you had an older version loaded. Verify the installation
