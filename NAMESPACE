@@ -2,4 +2,5 @@
 
 export(aggregate_bnb)
 export(bnb_example)
+export(diagnose_bnb)
 export(fit_bnb)

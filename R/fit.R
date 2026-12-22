@@ -34,7 +34,7 @@ fit_bnb <- function(counts,motif,chains=4L,iter=4000L,warmup=iter %/% 2,
   estimates <- rstan::summary(fit,pars=pars)$summary
   p <- t(apply(rstan::extract(fit,pars="prob")$prob,c(2,3),mean))
   stopifnot(all(is.finite(p)),max(abs(rowSums(p)-1))<1e-6)
-  colnames(p) <- c("low","intermediate","high")
+  colnames(p) <- c("low","moderate","high")
   states <- data.frame(d,p,state=colnames(p)[max.col(p,ties.method="first")])
   list(fit=fit,states=states,parameters=estimates,input=input,model=model)
 }

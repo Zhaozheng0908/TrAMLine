@@ -53,12 +53,34 @@ with sufficient variation use `fit_bnb(x$counts, "motif_id")`. Pass
 
 ## Interpretation
 
-Ordered means define low, intermediate and high count states. Variance is
+Ordered means define low, moderate and high count states. The variance is
 mu + mu^2/theta. State probabilities are smoothed over the full trajectory.
-Labels are pointwise posterior maxima. Inspect R-hat, ESS and divergences.
+Each label is the state with the highest posterior probability at that window.
+The middle probability column and label changed from intermediate to moderate in 0.1.0.9001.
+
+## Inspect WAIC, RI and R-hat
+
+```r
+# For the bundled simulation fitted above
+truth <- read.csv(system.file("extdata", "design_b_sc4_simulated_data.csv",
+                              package="TrAMLine"))$state_num
+diagnose_bnb(result, truth)
+# For an unlabeled trajectory use diagnose_bnb(result)
+result$parameters[, "Rhat"]
+```
+
+* WAIC uses one conditional likelihood per window given earlier counts,
+  integrating out hidden states. Lower is preferable for the same data, order
+  and likelihood units. The original study's units remain unverified.
+  This score does not measure held-out forecasting accuracy.
+* RI is the unadjusted Rand index. A value of 1 indicates perfect agreement
+  up to relabeling. It is NA without reference labels in matching window order.
+* max_Rhat summarizes chain mixing across emission and transition parameters
+  and initial probabilities. Look for values near 1. Also check effective
+  sample sizes and divergences. A single chain gives NA.
+
 Four sequential chains default to 4000 iterations each with 2000 warmup.
 The reconstructed defaults are Gamma(shape=2, rate=2/mean(y)) for ordered
 means, Normal(log(1/25),1) for log inverse dispersion and unit Dirichlet
 concentrations for transitions and initial probabilities. Verify these
-provisional priors before reporting results. The package does not reproduce
-the manuscript's WAIC or simulation comparisons.
+provisional priors before reporting results.
