@@ -5,6 +5,17 @@ Use one trajectory and one biological replicate per matrix. Each fit uses one
 motif. The model does not pool motifs or account for differences in sequencing
 depth, cell coverage or window length.
 
+## Model overview
+
+[![TrAMLine workflow from single-cell pseudotime ordering to a three-state hidden Markov model and inferred motif accessibility states](man/figures/tramline-overview.png)](man/figures/tramline-overview.png)
+
+**Figure 1. Tracking motif accessibility along pseudotime.**
+**(A)** Single-cell RNA and chromatin accessibility profiles inform the pseudotime trajectory.
+**(B)** A heatmap shows how motif activity varies along that trajectory.
+**(C)** The hidden Markov model allows transitions among low, moderate (labeled intermediate in the figure), and high accessibility states.
+**(D)** Bayesian inference combines priors with the negative binomial count likelihood to estimate state probabilities at each window.
+**(E)** An example shows motif counts colored by inferred state.
+
 ## Installation
 
 This repository is private. Ask the maintainer for access if needed.
