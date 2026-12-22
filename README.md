@@ -5,11 +5,45 @@ Use one trajectory and one biological replicate per matrix. Each fit uses one
 motif. The model does not pool motifs or account for differences in sequencing
 depth, cell coverage or window length.
 
+## Installation
+
+This repository is private. Ask the maintainer for access if needed.
+In a terminal, sign in with [GitHub CLI](https://cli.github.com/) using
+`gh auth login`. Skip this step if `gh auth status` shows the correct account.
+
+In R or RStudio, install the dependencies once. Model fitting requires
+RStan 2.32 or later and a working C++ toolchain. See the
+[RStan setup guide](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)
+for your operating system.
+
+```r
+install.packages(c("remotes", "rstan"))
+```
+
+Then run the following in R. This uses your GitHub CLI login without
+putting a token in your script. If you already have a valid `GITHUB_PAT`
+in your R environment, omit the `auth_token` argument.
+
+```r
+remotes::install_github(
+  "Zhaozheng0908/TrAMLine",
+  auth_token = system2("gh", "auth token", stdout = TRUE),
+  upgrade = "never"
+)
+```
+
+Restart R if you had an older version loaded. Verify the installation
+without fitting a model.
+
+```r
+library(TrAMLine)
+packageVersion("TrAMLine")
+dim(bnb_example())  # 1 motif and 1000 windows
+```
+
 ## Run the example
 
-From the package folder in R, run `devtools::load_all(".")` or install with
-`R CMD INSTALL .` and run the following in R. Fitting requires RStan >= 2.32
-and a C++ toolchain. The first fit compiles the Stan program.
+The first fit compiles the Stan program and runs four chains sequentially.
 
 ```r
 library(TrAMLine)
