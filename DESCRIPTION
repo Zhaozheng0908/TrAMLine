@@ -1,0 +1,12 @@
+Package: BNBHMM
+Type: Package
+Title: Bayesian Negative Binomial Hidden Markov Models for Ordered Counts
+Version: 0.1.0.9000
+Authors@R: person("Package", "Maintainer", email="maintainer@example.org", role=c("aut","cre"))
+Description: Aggregate motif accessibility over pseudotime and fit a
+    reconstructed three-state hidden Markov model to one series at a time.
+License: file LICENSE
+Encoding: UTF-8
+Imports: Matrix, stats, utils
+Suggests: rstan (>= 2.32.0)
+RoxygenNote: 7.2.3

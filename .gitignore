@@ -1,0 +1,10 @@
+.Rhistory
+.RData
+.Rproj.user/
+*.rds
+*.RDS
+*.Rcheck/
+*.tar.gz
+.DS_Store
+raw/
+results/
